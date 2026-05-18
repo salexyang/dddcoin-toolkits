@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DDDcoin Toolkits | (c) 2026 LBS Digital Deep Dive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>DDDcoin Toolkits</h1>
+        <p class="copyright">(c) 2026 LBS Digital Deep Dive</p>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Tool tabs">
+      <button class="tab-button active" data-tab="transaction">Create Transaction</button>
+      <button class="tab-button" data-tab="verify">Verify Transaction</button>
+      <button class="tab-button" data-tab="mine">Mine Block</button>
+    </nav>
+
+    <main>
+      <section class="tab-panel active" id="transaction-panel">
+        <div class="transaction-layout">
+          <div class="tool-card tx-details-card">
+            <div class="section-title">
+              <span>Create Transaction</span>
+            </div>
+            <label for="txSender">Sender</label>
+            <select id="txSender"></select>
+            <label for="txReceiver">Receiver</label>
+            <select id="txReceiver"></select>
+            <div class="two-col">
+              <div>
+                <label for="txAmount">Amount</label>
+                <input id="txAmount" type="number" min="0" step="1" value="10" />
+              </div>
+              <div>
+                <label for="txFee">Fee</label>
+                <input id="txFee" type="number" min="0" step="1" value="1" />
+              </div>
+            </div>
+          </div>
+          <div class="tool-card tx-private-card">
+            <div class="section-title">
+              <span>Private Key</span>
+            </div>
+            <label for="txPrivateKey">Private key JWK</label>
+            <textarea id="txPrivateKey" rows="10" spellcheck="false" placeholder="Paste the sender's private key here"></textarea>
+          </div>
+          <div class="tool-card tx-message-card">
+            <button class="message-action" id="createTxBtn">Create Message</button>
+            <label for="txMessage">Message to sign</label>
+            <textarea id="txMessage" rows="9" readonly></textarea>
+            <div class="copy-spacer" aria-hidden="true"></div>
+            <button class="secondary copy-message-action" data-copy="txMessage">Copy Message</button>
+          </div>
+          <div class="tool-card tx-results-card">
+            <button class="message-action" id="signTxBtn">Sign Message</button>
+            <label for="txHash">Transaction SHA-256</label>
+            <textarea id="txHash" rows="3" readonly></textarea>
+            <label for="txSignatureOutput">ECDSA signature, Base64</label>
+            <textarea id="txSignatureOutput" rows="4" readonly></textarea>
+            <div class="copy-spacer" aria-hidden="true"></div>
+            <button class="secondary copy-signature-action" data-copy="txSignatureOutput">Copy Signature</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="verify-panel">
+        <div class="tool-grid">
+          <div class="tool-card verify-card">
+            <div class="section-title">
+              <span>Hash Message</span>
+              <button class="secondary" id="verifyExampleBtn">Example Inputs</button>
+            </div>
+            <label for="verifyMessage">Message</label>
+            <textarea id="verifyMessage" rows="9"></textarea>
+            <div class="split-actions verify-hash-action">
+              <button id="verifyHashBtn">Hash the Message</button>
+            </div>
+            <div class="verify-hash-block">
+              <div class="hash-divider" aria-hidden="true"></div>
+              <label for="verifyHash">Hash Provided By Message</label>
+              <textarea id="verifyHash" rows="3" readonly></textarea>
+            </div>
+          </div>
+          <div class="tool-card output-card verify-card">
+            <div class="section-title">
+              <span>Verify Signature</span>
+            </div>
+            <label for="verifySignature">Signature, Base64</label>
+            <textarea id="verifySignature" rows="5" spellcheck="false"></textarea>
+            <label for="verifyWallet">Wallet whose public key should verify</label>
+            <select id="verifyWallet"></select>
+            <label for="verifyPublicKey">Public key JWK</label>
+            <textarea id="verifyPublicKey" rows="8" spellcheck="false" readonly></textarea>
+            <button class="verify-action" id="verifyBtn">Verify Signature</button>
+            <div class="verify-hash-block">
+              <div class="hash-divider" aria-hidden="true"></div>
+              <label for="verifySignatureHash">Hash Proven By Signature</label>
+              <textarea id="verifySignatureHash" rows="3" readonly></textarea>
+            </div>
+          </div>
+          <div class="verify-status">
+            <div class="result-box" id="verifyResult">Not checked</div>
+            <p class="note">ECDSA verification checks whether the signature matches this message and the selected public key.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="mine-panel">
+        <div class="mine-layout">
+          <div class="tool-card">
+            <div class="section-title">
+              <span>Mining</span>
+              <div class="section-actions">
+                <button class="secondary" id="mineExampleBtn">Example Inputs</button>
+                <button class="secondary" id="clearMineBtn">Clear Fields</button>
+              </div>
+            </div>
+            <div class="mining-difficulty">
+              <span class="field-label">Required leading zeros</span>
+              <div class="fixed-value" id="targetPrefix">4</div>
+              <p class="difficulty-note">A valid block hash must begin with 4 zeros.</p>
+            </div>
+            <div class="mining-grid">
+              <label for="blockHeight">Height</label>
+              <input id="blockHeight" value="4" />
+              <label for="previousHash">Previous hash</label>
+              <input id="previousHash" value="018818" />
+              <label for="minerName">Miner</label>
+              <select id="minerName"></select>
+              <label for="nonceInput">Nonce</label>
+              <input id="nonceInput" type="number" min="0" step="1" value="0" />
+            </div>
+            <label for="mineTx1">Transaction #1</label>
+            <textarea id="mineTx1" rows="3"></textarea>
+            <label for="mineTx2">Transaction #2</label>
+            <textarea id="mineTx2" rows="3"></textarea>
+            <label for="mineTx3">Transaction #3</label>
+            <textarea id="mineTx3" rows="3"></textarea>
+            <div class="split-actions">
+              <button id="hashBlockBtn">Create Block Text and Hash</button>
+            </div>
+            <div class="split-actions nonce-action-row">
+              <button class="secondary" id="incrementNonceBtn">Try Next Nonce Manually</button>
+            </div>
+            <div class="split-actions nonce-action-row">
+              <button class="secondary" id="autoMineBtn">Mine Automatically</button>
+            </div>
+          </div>
+          <div class="tool-card output-card">
+            <div class="section-title">
+              <span>Block Hash</span>
+              <button class="secondary" data-copy="blockHashOutput">Copy</button>
+            </div>
+            <label for="blockHashInput">Canonical block text</label>
+            <textarea id="blockHashInput" rows="9" readonly></textarea>
+            <label for="blockHashOutput">SHA-256 hash</label>
+            <textarea id="blockHashOutput" rows="3" readonly></textarea>
+            <div class="result-box" id="mineResult">Not checked</div>
+            <label for="minedBlockOutput">Block For Excel</label>
+            <textarea id="minedBlockOutput" rows="18" readonly></textarea>
+            <button class="secondary copy-excel-action" data-copy="minedBlockOutput">Copy for Excel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./wallets.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
